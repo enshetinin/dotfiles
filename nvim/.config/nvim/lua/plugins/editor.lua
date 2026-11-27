@@ -6,6 +6,13 @@ return {
         opts = {},
     },
 
+    -- gc comments the right way inside JSX/TSX, Vue and Svelte templates
+    {
+        "folke/ts-comments.nvim",
+        event = "VeryLazy",
+        opts = {},
+    },
+
     -- Hex colors painted inline + TODO/FIXME/HACK/NOTE badges
     {
         "nvim-mini/mini.hipatterns",

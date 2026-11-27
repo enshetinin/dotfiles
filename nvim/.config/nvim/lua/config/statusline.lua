@@ -1,6 +1,6 @@
--- Flat statusline in the style of the JetBrains status bar.
--- Colors (St* groups) come from colors/jetbrains.lua.
--- Left: mode, path › breadcrumbs, git. Right: diagnostics, agent, LSP, line:col, LF, UTF-8, indent.
+-- Flat, quiet statusline: text and spacing first, color only where it means something.
+-- Colors (St* groups) come from colors/graphite.lua.
+-- Left: mode, path › breadcrumbs, git. Right: diagnostics, LSP, line:col, LF, UTF-8, indent.
 -- The mode is spelled out and colored (never color only), always the same width.
 
 local M = {}
@@ -49,7 +49,6 @@ local special = {
     snacks_picker_preview = "Buscar",
     snacks_layout_box = "Buscar",
     lazy = "Lazy",
-    mason = "Mason",
     checkhealth = "Checkhealth",
     qf = "Quickfix",
     help = "Ayuda",
@@ -169,15 +168,6 @@ local function diagnostics()
     return table.concat(parts, " ")
 end
 
-local function agent()
-    -- package.loaded: don't force-load the plugin just to render this
-    local claudecode = package.loaded.claudecode
-    if claudecode and claudecode.is_claude_connected() then
-        return hl("StAgent", "󰚩 claude")
-    end
-    return ""
-end
-
 local function lsp()
     local names = {}
     for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
@@ -229,7 +219,7 @@ local levels = {
 
 local function build(show)
     local left = join({ mode(), file(show.dirs), show.branch and branch(show.counts) or "" })
-    local right = join({ diagnostics(), agent(), show.lsp and lsp() or "", position(show.details) })
+    local right = join({ diagnostics(), show.lsp and lsp() or "", position(show.details) })
     -- %< : last resort, cut the path (never the mode)
     left = left:gsub(vim.pesc(hl("StSep", "   ")), "%0%%<", 1)
     return left .. hl("StBar", "%=") .. hl("StSep", "   ") .. right .. hl("StBar", "  ")
@@ -238,7 +228,7 @@ end
 function M.render()
     local label = special_label()
     if label then
-        return join({ mode(), hl("StFile", escape(label)) }) .. hl("StBar", "%=") .. agent() .. hl("StBar", "  ")
+        return join({ mode(), hl("StFile", escape(label)) }) .. hl("StBar", "%=")
     end
 
     local columns = vim.o.laststatus == 3 and vim.o.columns or vim.api.nvim_win_get_width(0)

@@ -1,5 +1,5 @@
 -- Biome when the project has a biome config, otherwise prettier.
--- Falls back to the LSP formatter (rustfmt, clang-format, lua_ls...).
+-- Rust and the rest fall back to the LSP formatter (rust-analyzer → rustfmt).
 local web = { "biome", "prettierd", "prettier", stop_after_first = true }
 
 return {

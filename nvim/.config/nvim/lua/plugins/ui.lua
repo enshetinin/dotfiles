@@ -1,4 +1,4 @@
--- Everything you see: dashboard, picker, notifications, cmdline, keymap hints.
+-- Everything you see: dashboard, picker, notifications, keymap hints.
 
 local logo = {
     "╻ ╻┏━╸╻ ╻",
@@ -52,15 +52,11 @@ return {
             words = { enabled = true },
             scope = { enabled = true },
             statuscolumn = { enabled = true },
-            scroll = {
-                enabled = true,
-                animate = { duration = { step = 12, total = 180 }, easing = "outQuad" },
-            },
             indent = {
                 enabled = true,
                 indent = { char = "│" },
                 scope = { char = "│", hl = "SnacksIndentScope" },
-                animate = { duration = { step = 15, total = 250 } },
+                animate = { enabled = false },
             },
             notifier = {
                 enabled = true,
@@ -69,7 +65,6 @@ return {
                 style = "compact",
                 top_down = false,
             },
-            explorer = { replace_netrw = false },
             lazygit = { configure = true },
             terminal = { win = { border = "rounded" } },
             zen = { toggles = { dim = true }, win = { backdrop = { transparent = false } } },
@@ -82,7 +77,6 @@ return {
                     files = { hidden = true },
                     grep = { hidden = true },
                     smart = { hidden = true },
-                    explorer = { hidden = true, layout = { preset = "sidebar", preview = false } },
                 },
             },
             dashboard = {
@@ -93,8 +87,8 @@ return {
                         { icon = "\u{f002} ", key = "f", desc = "Buscar archivo", action = ":lua Snacks.picker.smart()" },
                         { icon = "\u{f0b0} ", key = "g", desc = "Buscar texto", action = ":lua Snacks.picker.grep()" },
                         { icon = "\u{f1da} ", key = "r", desc = "Recientes", action = ":lua Snacks.picker.recent()" },
+                        { icon = "\u{f07b} ", key = "e", desc = "Explorador", action = ":Oil --float" },
                         { icon = "\u{f15b} ", key = "n", desc = "Nuevo archivo", action = ":ene | startinsert" },
-                        { icon = "󰚩 ", key = "a", desc = "Claude Code", action = ":ClaudeCode" },
                         { icon = "\u{e702} ", key = "G", desc = "Lazygit", action = ":lua Snacks.lazygit()" },
                         { icon = "\u{f013} ", key = "c", desc = "Config", action = ":lua Snacks.picker.files({ cwd = vim.fn.stdpath('config') })" },
                         { icon = "󰒲 ", key = "L", desc = "Lazy", action = ":Lazy" },
@@ -124,7 +118,6 @@ return {
             { "<leader>fn", pick("notifications"), desc = "Notifications" },
             { "<leader>fc", pick("files", { cwd = vim.fn.stdpath("config") }), desc = "Config files" },
             { "<leader>f/", pick("lines"), desc = "Lines in buffer" },
-            { "<leader>e", function() Snacks.explorer() end, desc = "File tree" },
 
             -- Git
             { "<leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },
@@ -158,36 +151,6 @@ return {
         end,
     },
 
-    -- Floating cmdline and search, messages in the corner
-    {
-        "folke/noice.nvim",
-        event = "VeryLazy",
-        dependencies = { "MunifTanjim/nui.nvim" },
-        opts = {
-            cmdline = { view = "cmdline_popup" },
-            messages = { view = "mini", view_warn = "mini", view_error = "mini" },
-            popupmenu = { backend = "nui" },
-            -- snacks.notifier owns vim.notify; blink.cmp owns signature/docs
-            notify = { enabled = false },
-            lsp = {
-                progress = { enabled = true, view = "mini" },
-                hover = { enabled = false },
-                signature = { enabled = false },
-                message = { enabled = false },
-            },
-            presets = {
-                bottom_search = false,
-                command_palette = true,
-                long_message_to_split = true,
-            },
-            views = {
-                cmdline_popup = { border = { style = "rounded" } },
-                popupmenu = { border = { style = "rounded" } },
-                mini = { win_options = { winblend = 0 } },
-            },
-        },
-    },
-
     -- Keymap hints after <leader>, g, [, ], z...
     {
         "folke/which-key.nvim",
@@ -197,13 +160,11 @@ return {
             delay = 300,
             win = { border = "rounded", title_pos = "center" },
             spec = {
-                { "<leader>a", group = "agents", icon = "󰚩 ", mode = { "n", "x" } },
                 { "<leader>b", group = "buffers", icon = "\u{f0c5} " },
                 { "<leader>c", group = "code", icon = "\u{f121} " },
                 { "<leader>d", group = "debug", icon = "\u{f188} " },
                 { "<leader>f", group = "find", icon = "\u{f002} " },
                 { "<leader>g", group = "git", icon = "\u{e702} " },
-                { "<leader>m", group = "markdown", icon = "\u{f48a} " },
                 { "<leader>r", group = "refactor", icon = "\u{f044} " },
                 { "<leader>t", group = "tasks", icon = "\u{f0ae} " },
                 { "<leader>u", group = "ui", icon = "󰙵 " },
@@ -224,20 +185,5 @@ return {
                 return package.loaded["nvim-web-devicons"]
             end
         end,
-    },
-
-    -- Animated cursor trail
-    {
-        "sphamba/smear-cursor.nvim",
-        event = "VeryLazy",
-        opts = {
-            stiffness = 0.7,
-            trailing_stiffness = 0.45,
-            distance_stop_animating = 0.5,
-            smear_insert_mode = false,
-        },
-        keys = {
-            { "<leader>us", function() require("smear_cursor").toggle() end, desc = "Toggle cursor trail" },
-        },
     },
 }

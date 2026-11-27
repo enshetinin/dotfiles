@@ -1,0 +1,34 @@
+# Graphite Dark. Mirrors nvim/colors/graphite.lua (dark).
+# ANSI 0 is a raised surface and 8 is muted, so shell tools can use them for
+# borders, selection and dim text (lazygit, fzf, prompt).
+
+background = #101114
+foreground = #D8DCE3
+
+cursor-color = #8DAEF5
+cursor-text = #101114
+
+# Accent at 22% over the background; text keeps its own color
+selection-background = #2C3446
+selection-foreground = cell-foreground
+
+split-divider-color = #2C3038
+
+# normal
+palette = 0=#2C3038
+palette = 1=#EE8585
+palette = 2=#A3C9A8
+palette = 3=#E6C07B
+palette = 4=#8DAEF5
+palette = 5=#B4A7E8
+palette = 6=#8CC8D2
+palette = 7=#A9AFBA
+# bright
+palette = 8=#7D8490
+palette = 9=#F4A0A0
+palette = 10=#BAD8BE
+palette = 11=#EED29E
+palette = 12=#AAC3F8
+palette = 13=#C9BFF0
+palette = 14=#A8D7DE
+palette = 15=#F1F3F6

@@ -63,6 +63,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
         map("<leader>ca", vim.lsp.buf.code_action, "Code actions", { "n", "v" })
         map("<leader>cd", vim.diagnostic.open_float, "Line diagnostic")
+        map("<leader>co", function()
+            vim.lsp.buf.code_action({ apply = true, context = { only = { "source.organizeImports" }, diagnostics = {} } })
+        end, "Organize imports")
         map("<leader>fs", picker("lsp_symbols"), "Document symbols")
         map("<leader>fS", picker("lsp_workspace_symbols"), "Workspace symbols")
 
@@ -89,11 +92,44 @@ local servers = {
     emmet_language_server = "emmet-language-server",
     biome = "biome",
 
-    -- systems
-    clangd = "clangd",
-    rust_analyzer = vim.fs.joinpath(vim.env.HOME, ".cargo", "bin", "rust-analyzer"),
+    -- rust_analyzer is started by rustaceanvim (lua/plugins/rust.lua)
     lua_ls = "lua-language-server",
 }
+
+-- Tailwind also inside Rust templates (Leptos view!, Dioxus rsx!),
+-- only in Rust projects that actually use it
+local function rust_uses_tailwind(buffer)
+    local root = vim.fs.root(buffer, "Cargo.toml")
+    if not root then
+        return false
+    end
+    if #vim.fs.find({ "tailwind.config.js", "tailwind.config.ts", "tailwind.css" }, { path = root, limit = 1 }) > 0 then
+        return true
+    end
+    local ok, cargo = pcall(vim.fn.readfile, vim.fs.joinpath(root, "Cargo.toml"))
+    return ok and table.concat(cargo, "\n"):find("tailwind") ~= nil
+end
+
+local tailwind = vim.lsp.config.tailwindcss
+if tailwind and type(tailwind.root_dir) == "function" then
+    local tailwind_root = tailwind.root_dir
+    vim.lsp.config("tailwindcss", {
+        filetypes = vim.list_extend(vim.deepcopy(tailwind.filetypes or {}), { "rust" }),
+        settings = {
+            tailwindCSS = {
+                includeLanguages = { rust = "html" },
+                -- class="..." (Leptos) and class: "..." (Dioxus)
+                experimental = { classRegex = { [[class\s*[:=]\s*"([^"]*)"]] } },
+            },
+        },
+        root_dir = function(buffer, on_dir)
+            if vim.bo[buffer].filetype == "rust" and not rust_uses_tailwind(buffer) then
+                return
+            end
+            tailwind_root(buffer, on_dir)
+        end,
+    })
+end
 
 local function installed(binary, root)
     return vim.fn.executable(binary) == 1

@@ -12,12 +12,11 @@ local parsers = {
     "svelte",
     "vue",
     "graphql",
-    -- systems
-    "c",
-    "cpp",
+    -- rust and config
     "rust",
+    "ron",
     "lua",
-    -- tooling and notes
+    -- tooling
     "bash",
     "yaml",
     "toml",
@@ -26,7 +25,6 @@ local parsers = {
     "gitcommit",
     "markdown",
     "markdown_inline",
-    "mermaid",
     "vim",
     "vimdoc",
 }

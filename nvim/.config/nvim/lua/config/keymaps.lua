@@ -7,7 +7,7 @@ map("n", "<Esc>", "<cmd>nohlsearch<CR>", "Clear search highlight")
 map("n", "<leader>w", "<cmd>write<CR>", "Save file")
 map("n", "<leader>q", "<cmd>quit<CR>", "Close window")
 
--- Windows (also from a terminal: agents, dev server...)
+-- Windows (also from a terminal: dev server, cargo...)
 for key, direction in pairs({ h = "Left", j = "Bottom", k = "Top", l = "Right" }) do
     map("n", "<C-" .. key .. ">", "<C-w>" .. key, direction .. " window")
     map("t", "<C-" .. key .. ">", "<C-\\><C-n><C-w>" .. key, direction .. " window")
@@ -36,13 +36,8 @@ map("n", "<leader>ub", function()
 end, "Toggle light/dark")
 map("n", "<leader>ut", function()
     vim.g.transparent = not vim.g.transparent
-    vim.cmd.colorscheme("jetbrains")
+    vim.cmd.colorscheme(vim.g.colors_name)
 end, "Toggle transparency")
-
--- Agents: references and diagnostics to paste into any agent
-local agents = require("config.agents")
-map({ "n", "v" }, "<leader>ay", agents.copy_reference, "Copy @file#Lx-y reference")
-map("n", "<leader>ax", agents.copy_diagnostics, "Copy diagnostics")
 
 -- Tasks
 local tasks = require("config.tasks")

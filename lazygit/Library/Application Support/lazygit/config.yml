@@ -1,0 +1,19 @@
+# Lazygit — Graphite. Colors are ANSI names, so they follow ghostty's
+# graphite-dark / graphite-light palette (black = raised surface).
+# Inside nvim, snacks.nvim layers a theme built from colors/graphite.lua on top.
+gui:
+  border: rounded # same corners as nvim's floats
+  showRandomTip: false
+  theme:
+    activeBorderColor: [blue, bold]
+    inactiveBorderColor: [black]
+    searchingActiveBorderColor: [yellow, bold]
+    optionsTextColor: [blue]
+    selectedLineBgColor: [black]
+    inactiveViewSelectedLineBgColor: [bold]
+    cherryPickedCommitFgColor: [blue]
+    cherryPickedCommitBgColor: [black]
+    markedBaseCommitFgColor: [blue]
+    markedBaseCommitBgColor: [black]
+    unstagedChangesColor: [red]
+    defaultFgColor: [default]

@@ -9,10 +9,10 @@ opt.termguicolors = true
 opt.wrap = false
 opt.scrolloff = 8
 opt.sidescrolloff = 8
-opt.conceallevel = 2
+opt.conceallevel = 0
 opt.showmode = false
 opt.laststatus = 3
-opt.cmdheight = 0
+opt.cmdheight = 1
 opt.pumheight = 12
 opt.pumblend = 0
 opt.winborder = "rounded"
@@ -63,7 +63,7 @@ opt.splitbelow = true
 opt.undofile = true
 opt.swapfile = false
 opt.backup = false
--- Agents edit files outside nvim: reload them when they change on disk
+-- Reload files changed outside nvim (formatters, git...)
 opt.autoread = true
 
 -- Performance
@@ -77,5 +77,5 @@ opt.clipboard = "unnamedplus"
 -- Completion menu (blink.cmp draws insert completion; this is for cmdline)
 opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
 
--- Colorscheme: lua/plugins/colorscheme.lua (colors/jetbrains.lua)
+-- Colorscheme: lua/plugins/colorscheme.lua (colors/graphite.lua)
 opt.background = "dark"

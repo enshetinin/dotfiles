@@ -1,6 +1,6 @@
 local group = vim.api.nvim_create_augroup("yev-autocmds", { clear = true })
 
--- Agents (Claude Code, etc.) write files from outside nvim.
+-- Files change outside nvim (cargo fmt, git, other tools).
 -- Check the disk whenever we come back to nvim or stop typing.
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "TermLeave" }, {
     group = group,

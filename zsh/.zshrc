@@ -40,6 +40,23 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 
+# --- Graphite ------------------------------------------------------------
+# Every CLI uses ANSI indices, so ghostty's graphite-dark / graphite-light
+# palette drives them all (0 surface, 8 muted, 7 secondary text, 4 accent).
+# Comments in the command line: muted instead of the default bold black
+typeset -gA ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[comment]='fg=8'
+# fzf (Ctrl-T, Alt-C, fzf-tab): accent for focus, greys for everything else
+export FZF_DEFAULT_OPTS="--color=fg:-1,bg:-1,hl:4,fg+:15,bg+:0,hl+:4:bold,gutter:-1 \
+--color=query:-1,prompt:4,pointer:4,marker:2,spinner:8,info:8,header:8,label:8 \
+--color=border:0,separator:0,scrollbar:0 \
+--prompt='› ' --pointer='▌' --marker='▌' --separator='─' --scrollbar='│'"
+zstyle ':fzf-tab:*' use-fzf-default-opts yes
+# bat follows the terminal palette instead of its own theme
+export BAT_THEME="ansi"
+# eza: names keep their color, metadata (permissions, dates, units) steps back
+export EZA_COLORS="ur=90:uw=90:ux=90:ue=90:gr=90:gw=90:gx=90:tr=90:tw=90:tx=90:su=90:sf=90:xa=90:sn=37:sb=90:uu=37:gu=37:da=90:xx=90"
+
 alias gh="cd ~/Desktop/"
 alias gc="cd ~/.config/"
 alias ..="cd .."
@@ -55,9 +72,6 @@ export PATH="$VOLTA_HOME/bin:$PATH"
 export PATH="$PATH:/Users/yev/.local/bin"
 export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
 
-export DOTNET_ROOT="/usr/local/share/dotnet"
-export DOTNET_MULTILEVEL_LOOKUP=0
-export PATH="$DOTNET_ROOT:$PATH"
 
 . "$HOME/.atuin/bin/env"
 
@@ -80,23 +94,18 @@ case ":$PATH:" in
 esac
 # pnpm end
 
-# bun completions
-[ -s "/Users/yev/.bun/_bun" ] && source "/Users/yev/.bun/_bun"
 
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="$PATH:$HOME/development/flutter/bin"
 
 alias luamake="'/Users/yev/.local/share/nvim/debuggers/luamake/luamake'"
 . "/Users/yev/.deno/env"
 
-export ANDROID_HOME="$HOME/Library/Android/sdk"
-export NDK_HOME="$ANDROID_HOME/ndk/30.0.15729638"
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
 
 alias blender='/Applications/Blender.app/Contents/MacOS/Blender'
 
 # Unity CLI
 . "/Users/yev/.unity/env"
+
+# Disable dotnet telemetry
+export DOTNET_CLI_TELEMETRY_OPTOUT=1

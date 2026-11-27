@@ -39,7 +39,7 @@ require("lazy").setup({
     },
 
     install = {
-        colorscheme = { "jetbrains", "habamax" },
+        colorscheme = { "graphite", "habamax" },
     },
 
     checker = {

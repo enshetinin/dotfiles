@@ -1,0 +1,32 @@
+# Graphite Light. Mirrors nvim/colors/graphite.lua (light).
+# Same roles as graphite-dark: 0 = raised surface, 8 = muted, 7/15 = text.
+
+background = #FAFAFB
+foreground = #262A31
+
+cursor-color = #3D68D8
+cursor-text = #FAFAFB
+
+selection-background = #D8E0F5
+selection-foreground = cell-foreground
+
+split-divider-color = #D9DCE2
+
+# normal
+palette = 0=#E4E6EA
+palette = 1=#C9424A
+palette = 2=#3C7A47
+palette = 3=#A26A00
+palette = 4=#3D68D8
+palette = 5=#6A4FC2
+palette = 6=#1F7684
+palette = 7=#4F5561
+# bright
+palette = 8=#6B717D
+palette = 9=#B53640
+palette = 10=#2F6A3A
+palette = 11=#8C5B00
+palette = 12=#3159C4
+palette = 13=#5A40B0
+palette = 14=#186674
+palette = 15=#0F1115

@@ -1,7 +1,8 @@
-# Ghostty — JetBrains look (matches nvim's colors/jetbrains.lua)
+# Ghostty — Graphite (matches nvim's colors/graphite.lua)
 # Reload with cmd+shift+, — list every option with: ghostty +show-config --default --docs
 
-theme = dark:jetbrains-dark,light:jetbrains-light
+# themes/graphite-dark when macOS is dark, themes/graphite-light when it's light
+theme = dark:graphite-dark,light:graphite-light
 
 # --- Font ---------------------------------------------------------------
 # Plain JetBrains Mono, the IDE font. Ghostty ships Nerd Font icons built in and
@@ -16,13 +17,13 @@ font-feature = calt
 font-feature = liga
 
 # --- Window -------------------------------------------------------------
-# Light transparency with blur so the desktop shows through softly
-background-opacity = 0.92
-background-blur = 20
+# Almost opaque: a hint of depth, never a see-through window
+background-opacity = 0.97
+background-blur = 12
 macos-titlebar-style = transparent
 macos-option-as-alt = left
-window-padding-x = 14
-window-padding-y = 10
+window-padding-x = 16
+window-padding-y = 12
 # equal: same padding on all four sides (true shifts leftover pixels to the bottom)
 window-padding-balance = equal
 # background, not extend: extend stretches nvim's statusline/mode colors into the
@@ -36,7 +37,7 @@ window-save-state = never
 confirm-close-surface = false
 
 # --- Cursor -------------------------------------------------------------
-# Thin blinking caret, like the IDE
+# Thin accent caret (color in the theme), like the IDE
 cursor-style = bar
 cursor-style-blink = true
 shell-integration-features = no-cursor
