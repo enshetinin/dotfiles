@@ -16,6 +16,13 @@ local parsers = {
     "rust",
     "ron",
     "lua",
+    -- .NET (xml: .csproj/.props; sql: //language=sql strings)
+    "c_sharp",
+    "razor",
+    "fsharp",
+    "xml",
+    "sql",
+    "http",
     -- tooling
     "bash",
     "yaml",
@@ -45,7 +52,13 @@ return {
                         return
                     end
 
-                    vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                    -- Only where the parser ships indent rules: C# has none, and
+                    -- treesitter indent would break it (nvim's indent/cs.vim does it right)
+                    local language = vim.treesitter.language.get_lang(event.match) or event.match
+                    local ok, indents = pcall(vim.treesitter.query.get, language, "indents")
+                    if ok and indents then
+                        vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                    end
                 end,
             })
         end,

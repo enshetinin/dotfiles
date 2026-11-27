@@ -81,6 +81,16 @@ rustup components add \
     clippy
 ```
 
+For C# / .NET, install the [.NET SDK](https://dotnet.microsoft.com/download)
+(10 or newer), then the global tools:
+
+```bash
+dotnet tool install -g EasyDotnet                          # easy-dotnet server
+dotnet tool install -g roslyn-language-server --prerelease # C# LSP
+dotnet tool install -g csharpier                           # formatter (projects that use it)
+dotnet tool install -g dotnet-ef                           # EF Core migrations
+```
+
 ## Clonse repository
 
 ```bash

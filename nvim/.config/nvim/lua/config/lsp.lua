@@ -75,6 +75,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
                 vim.lsp.inlay_hint.enable(not enabled, { bufnr = event.buf })
             end, "Toggle inlay hints")
         end
+
+        -- "3 references", "Run test"... above the code (C#, Rust)
+        if client:supports_method("textDocument/codeLens") then
+            map("<leader>cl", function()
+                local enabled = vim.lsp.codelens.is_enabled({ bufnr = event.buf })
+                vim.lsp.codelens.enable(not enabled, { bufnr = event.buf })
+            end, "Toggle code lens")
+        end
     end,
 })
 
@@ -91,6 +99,9 @@ local servers = {
     tailwindcss = "tailwindcss-language-server",
     emmet_language_server = "emmet-language-server",
     biome = "biome",
+
+    -- .NET: C# (Roslyn) is started by easy-dotnet (lua/plugins/dotnet.lua)
+    fsautocomplete = "fsautocomplete",
 
     -- rust_analyzer is started by rustaceanvim (lua/plugins/rust.lua)
     lua_ls = "lua-language-server",

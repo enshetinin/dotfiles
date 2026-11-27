@@ -1,6 +1,6 @@
 # Neovim — Yev (Graphite)
 
-Configuración simple para **Rust** (también Leptos / Dioxus / Trunk) y **frontend**.
+Configuración simple para **Rust** (también Leptos / Dioxus / Trunk), **C# / .NET** (también ASP.NET, Blazor y F#) y **frontend**.
 Neovim 0.12 + lazy.nvim. Tema **Graphite** (oscuro / claro), igual que Ghostty.
 
 > Si vuelves aquí tras mucho tiempo: abre nvim, pulsa `<Space>` y espera.
@@ -14,12 +14,13 @@ Neovim 0.12 + lazy.nvim. Tema **Graphite** (oscuro / claro), igual que Ghostty.
 | --- | --- |
 | Archivos | `oil.nvim`: editas la carpeta como un buffer y `:w` aplica. Renombrar actualiza imports y `mod` |
 | Rust | `rustaceanvim` (rust-analyzer + clippy, runnables, tests, macros, debug) y `crates.nvim` (Cargo.toml) |
+| C# / .NET | `easy-dotnet.nvim`: Roslyn (el LSP de VS Code / Visual Studio, también en Razor/Blazor, con Roslynator), debug, test runner estilo Rider, NuGet, user secrets, `dotnet new`, EF Core. F# con fsautocomplete |
 | Frontend | LSP nativo: ts_ls, eslint, tailwind (también en `view!` / `rsx!` de Rust), html, css, json, emmet, biome |
 | Buscador, dashboard, notificaciones, lazygit, terminal, zen, guías de indentación | `snacks.nvim` |
 | Autocompletado (también en `:`) | `blink.cmp` |
-| Formato al guardar | `conform.nvim` (biome o prettier; Rust con rustfmt) |
+| Formato al guardar | `conform.nvim` (biome o prettier; Rust con rustfmt; C# con CSharpier si el proyecto lo usa, si no Roslyn según `.editorconfig`) |
 | Git | `gitsigns.nvim` + lazygit |
-| Debug | `nvim-dap` + `nvim-dap-view` con `lldb-dap` de Xcode |
+| Debug | `nvim-dap` + `nvim-dap-view` con `lldb-dap` de Xcode (Rust) y netcoredbg nativo arm64 (.NET) |
 | Edición | `mini.pairs`, `mini.surround`, `mini.ai`, `mini.hipatterns`, `flash.nvim`, `ts-comments`, `nvim-ts-autotag` |
 | Ayuda de atajos | `which-key.nvim` |
 | Tema y statusline | `colors/graphite.lua` y `lua/config/statusline.lua` (propios, sin plugin) |
@@ -42,6 +43,7 @@ nvim/
 └── lua/plugins/
     ├── oil.lua              explorador
     ├── rust.lua             rustaceanvim + crates.nvim
+    ├── dotnet.lua           easy-dotnet (Roslyn, Razor, debug, tests, NuGet); ajustes de Roslyn en lsp/easy_dotnet.lua
     ├── ui.lua               snacks, which-key, mini.icons
     ├── completion.lua       blink.cmp
     ├── editor.lua           pares, surround, textobjects, flash, comentarios
@@ -68,9 +70,17 @@ npm i -g typescript-language-server typescript vscode-langservers-extracted \
   @tailwindcss/language-server @olrtg/emmet-language-server @fsouza/prettierd
 brew install lua-language-server stylua
 rustup component add rust-analyzer rust-src rustfmt clippy
+
+# .NET (SDK 10 o superior). Razor usa también vscode-html-language-server (arriba)
+dotnet tool install -g EasyDotnet
+dotnet tool install -g roslyn-language-server --prerelease
+dotnet tool install -g csharpier     # solo se usa en proyectos con .csharpierrc o CSharpier en dotnet-tools.json
+dotnet tool install -g dotnet-ef     # migraciones de EF Core
+dotnet tool install -g fsautocomplete   # opcional, F#
 ```
 
-Comprobar estado: `:checkhealth rustaceanvim`, `:checkhealth vim.lsp`, `:Lazy`, `:ConformInfo`.
+`dotnet-easydotnet roslyn update` actualiza Roslyn (easy-dotnet avisa cuando hay versión nueva).
+Comprobar estado: `:checkhealth rustaceanvim`, `:checkhealth easy-dotnet`, `:checkhealth vim.lsp`, `:Lazy`, `:ConformInfo`.
 
 ---
 
@@ -134,7 +144,7 @@ Lo borrado va a la papelera.
 | `<leader>cd` | diagnóstico de la línea |
 | `<leader>cf` | formatear |
 | `<leader>co` | organizar imports |
-| `<leader>ch` | inlay hints |
+| `<leader>ch` / `<leader>cl` | inlay hints / code lens ("3 references"...) |
 
 Autocompletado: `<C-space>` abrir · `<C-n>`/`<C-p>` moverse · `<CR>` aceptar · `<C-e>` cerrar.
 
@@ -152,18 +162,49 @@ Autocompletado: `<C-space>` abrir · `<C-n>`/`<C-p>` moverse · `<CR>` aceptar �
 
 En `Cargo.toml`, crates.nvim muestra la última versión de cada crate y completa nombres y features.
 
+### C# / .NET (en archivos `.cs`, `.razor`, `.fs` y `.csproj` / `.slnx` / `.props`)
+
+| Atajo | Acción |
+| --- | --- |
+| `<leader>cr` / `<leader>cw` | ejecutar: elige proyecto y launch profile / watch (hot reload) |
+| `<leader>ct` / `<leader>cT` | en archivos de tests: test del cursor / todos los del archivo |
+| `<leader>cp` | resultado y stack trace del test (los iconos del margen dicen si pasa) |
+| `<leader>dd` / `<leader>dT` | depurar: elige proyecto y launch profile / el test del cursor |
+| `<leader>cn` / `<leader>cN` | añadir paquete NuGet / nuevo proyecto o archivo (`dotnet new`) |
+| `<leader>cs` / `<leader>cC` | user secrets / abrir el `.csproj` |
+| `<leader>co` | quitar `using` que sobran (al formatear se ordenan) |
+
+- Roslyn carga la solución (`.sln` / `.slnx`) que encuentra subiendo desde el archivo hasta el
+  cwd: abre nvim en la carpeta de la solución para tener navegación entre proyectos.
+  Ir a la definición de un tipo del framework abre el código descompilado.
+- Test runner (`<leader>tt`): `r` / `R` test / todos · `d` depurar · `p` stack trace ·
+  `gf` ir al test · `]f` / `[f` siguiente / anterior fallo · `o` expandir · `q` cerrar.
+- En un `.csproj`: autocompletado de paquetes NuGet y versiones en `<PackageReference>`,
+  `<leader>ar` añade referencia a otro proyecto, `:Dotnet outdated` marca las versiones nuevas
+  (`<leader>pu` / `<leader>pa` actualizan una / todas).
+- Un `.cs` nuevo y vacío (p. ej. creado con oil) se rellena con namespace y clase (interfaz si es `IAlgo`).
+- `appsettings*.json` y `launchSettings.json` son jsonc: admiten comentarios y validan contra su schema.
+- `//language=sql` (o `json`, `xml`) encima de `var x = "..."`: el string se resalta en ese lenguaje.
+- `:Dotnet` abre un buscador con todo lo demás: `ef migrations add`, `ef database update`,
+  `diagnostic` (errores de toda la solución), `solution add`, `reset`...
+- Roslynator añade sugerencias (como clippy en Rust). Para quitarlas:
+  `lsp = { roslynator_enabled = false }` en `lua/plugins/dotnet.lua`.
+
 ### Tareas — `<leader>t`
 
 `tb` build · `tr` run / dev server · `tt` test · `tl` lint, en la raíz del proyecto.
 
 - Rust: `cargo build/test/clippy`. Run usa `dx serve` (Dioxus), `trunk serve` (Trunk),
   `cargo leptos watch` (Leptos) o `cargo run`.
+- .NET: `dotnet build` y `dotnet format --verify-no-changes` en la carpeta de la solución. Run arranca
+  el proyecto de inicio con su launch profile (lo pregunta la primera vez y lo recuerda;
+  `:Dotnet reset` para elegir otro) y test abre el test runner.
 - Frontend: scripts de `package.json` con el gestor del lockfile (pnpm, bun, yarn o npm).
 - `:Task <comando>` ejecuta cualquier cosa en la raíz.
 
 ### Debug — `<leader>d`
 
-`<leader>dd` (Rust) para empezar · `F5` continuar · `F9` breakpoint · `F10` / `F11` / `S-F11` step over / into / out.
+`<leader>dd` (Rust / .NET) para empezar (en C# también `F5`) · `F5` continuar · `F9` breakpoint · `F10` / `F11` / `S-F11` step over / into / out.
 `<leader>dB` breakpoint condicional · `dC` hasta el cursor · `dv` panel · `dw` vigilar expresión · `dt` terminar.
 
 ### Git — `<leader>g`

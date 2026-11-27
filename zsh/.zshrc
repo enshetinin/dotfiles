@@ -109,3 +109,6 @@ alias blender='/Applications/Blender.app/Contents/MacOS/Blender'
 
 # Disable dotnet telemetry
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
+# dotnet global tools (csharpier, dotnet-ef...): /etc/paths.d adds
+# "~/.dotnet/tools" with a literal ~ that zsh doesn't expand
+export PATH="$PATH:$HOME/.dotnet/tools"

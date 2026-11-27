@@ -55,6 +55,7 @@ local special = {
     oil = "Oil",
     gitcommit = "Commit",
     ["dap-repl"] = "Debug",
+    ["easy-dotnet"] = "Tests",
 }
 
 local function special_label()

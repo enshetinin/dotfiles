@@ -1,6 +1,12 @@
--- :Build :Run :Test :Lint for Rust (cargo) and frontend (package.json scripts).
+-- :Build :Run :Test :Lint for Rust (cargo), .NET (dotnet) and frontend (package.json scripts).
 -- Each one opens a terminal at the bottom, in the project root.
 local M = {}
+
+local dotnet_filetypes = {
+    cs = true,
+    fsharp = true,
+    razor = true,
+}
 
 local frontend_filetypes = {
     html = true,
@@ -58,23 +64,44 @@ local function frontend_root()
     return find_root({ "package.json", ".git" })
 end
 
+local function is_solution(name)
+    return name:match("%.slnx?$") ~= nil
+end
+
+local function is_project(name)
+    return name:match("%.[cf]sproj$") ~= nil
+end
+
+-- Folder of the solution (.sln/.slnx), or of the project when there is none
+local function dotnet_root()
+    return find_root({ is_solution, is_project, ".git" })
+end
+
 local function project_type()
     local filetype = vim.bo.filetype
 
     if filetype == "rust" then
         return "rust"
     end
-    if frontend_filetypes[filetype] then
+    if dotnet_filetypes[filetype] then
+        return "dotnet"
+    end
+    -- .NET projects also have html/css/json (wwwroot, appsettings): frontend only with a package.json
+    if frontend_filetypes[filetype] and has_file(frontend_root(), { "package.json" }) then
         return "frontend"
     end
 
-    -- Any other file (Cargo.toml, README...): look at the project
+    -- Any other file (Cargo.toml, .csproj, README...): look at the project
     local root = find_root({ "Cargo.toml", "package.json", ".git" })
     if has_file(root, { "Cargo.toml" }) then
         return "rust"
     end
     if has_file(root, { "package.json" }) then
         return "frontend"
+    end
+    local file = vim.api.nvim_buf_get_name(0)
+    if vim.fs.root(file ~= "" and file or vim.uv.cwd(), { is_solution, is_project }) then
+        return "dotnet"
     end
 end
 
@@ -131,11 +158,14 @@ local function rust_dev_command(root)
     return "cargo run"
 end
 
+-- .NET commands starting with ":" go to easy-dotnet (lua/plugins/dotnet.lua):
+-- run asks once for the startup project + launch profile and remembers it,
+-- test opens the test runner (r / R run, d debug, p stack trace)
 local actions = {
-    build = { rust = "cargo build", frontend = { "build" } },
-    run = { rust = rust_dev_command, frontend = { "dev", "start", "preview" } },
-    test = { rust = "cargo test", frontend = { "test", "test:unit" } },
-    lint = { rust = "cargo clippy", frontend = { "lint", "check", "typecheck" } },
+    build = { rust = "cargo build", dotnet = "dotnet build", frontend = { "build" } },
+    run = { rust = rust_dev_command, dotnet = ":Dotnet run profile default", frontend = { "dev", "start", "preview" } },
+    test = { rust = "cargo test", dotnet = ":Dotnet testrunner", frontend = { "test", "test:unit" } },
+    lint = { rust = "cargo clippy", dotnet = "dotnet format --verify-no-changes", frontend = { "lint", "check", "typecheck" } },
 }
 
 local function run(name)
@@ -146,10 +176,17 @@ local function run(name)
         local root = rust_root()
         local command = action.rust
         run_in_terminal(type(command) == "function" and command(root) or command, root)
+    elseif kind == "dotnet" then
+        local command = action.dotnet
+        if vim.startswith(command, ":") then
+            vim.cmd(command:sub(2))
+        else
+            run_in_terminal(command, dotnet_root())
+        end
     elseif kind == "frontend" then
         run_script(action.frontend)
     else
-        notify("No hay Cargo.toml ni package.json en este proyecto", vim.log.levels.WARN)
+        notify("No hay Cargo.toml, package.json ni solución .NET en este proyecto", vim.log.levels.WARN)
     end
 end
 
@@ -175,7 +212,8 @@ function M.task(command)
         notify("Falta el comando", vim.log.levels.WARN)
         return
     end
-    run_in_terminal(command, find_root({ "Cargo.toml", "package.json", ".git" }))
+    local root = project_type() == "dotnet" and dotnet_root() or find_root({ "Cargo.toml", "package.json", ".git" })
+    run_in_terminal(command, root)
 end
 
 return M

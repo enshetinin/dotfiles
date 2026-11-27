@@ -1,6 +1,7 @@
--- Debugger for Rust. The adapter (lldb-dap) and the launch configs come from
--- rustaceanvim (lua/plugins/rust.lua): <leader>dd picks a binary or test,
--- builds it and starts debugging. F5 reuses the configs it found.
+-- Debugger for Rust and .NET. The adapters and launch configs come from
+-- rustaceanvim (lldb-dap, lua/plugins/rust.lua) and easy-dotnet (netcoredbg,
+-- lua/plugins/dotnet.lua): <leader>dd picks a binary / project, builds it and
+-- starts debugging. F5 reuses the configs they registered.
 -- The panel opens and closes by itself.
 
 return {
