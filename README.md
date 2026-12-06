@@ -38,8 +38,7 @@ Each directory is independent Stow package
 
 ## Graphite
 
-One visual language for the whole workspace: a quiet dark interface (light variant
-included) in the spirit of Linear, Vercel and Raycast.
+A dark and light palette for Ghostty and its terminal tools.
 
 | Token      | Dark      | Light     | Used for                                  |
 |------------|-----------|-----------|-------------------------------------------|
@@ -51,44 +50,19 @@ included) in the spirit of Linear, Vercel and Raycast.
 | muted      | `#7D8490` | `#6B717D` | comments, metadata, ANSI 8                |
 | accent     | `#8DAEF5` | `#3D68D8` | focus: cursor, selection, prompt, matches |
 
-Where the colors live:
+The 16 ANSI colors live in `ghostty/.config/ghostty/themes/graphite-{dark,light}`.
+The prompt (p10k), fzf, lazygit, bat and eza follow the terminal palette and
+switch with macOS light/dark automatically.
 
-- `ghostty/.config/ghostty/themes/graphite-{dark,light}`: the 16 ANSI colors.
-  The prompt (p10k), fzf, lazygit, bat and eza only use ANSI indices, so they
-  follow these files and switch with macOS light/dark automatically.
-- `nvim/.config/nvim/colors/graphite.lua`: the same hex values for Neovim (it also
-  sets `:terminal`'s palette and, through snacks, lazygit inside Neovim).
-
-Change a color in both places and everything stays in sync.
+Neovim uses Gruvbox. See [the Neovim configuration](nvim/.config/nvim/README.md).
 
 ---
 
 ## Dependencies needed:
 
 ```bash
-brew install git stow neovim lazygit ripgrep llvm fzf bat eza
+brew install git stow neovim lazygit ripgrep fzf bat eza
 brew install --cask ghostty
-```
-
-Install Rust with **rustup**, then install the required components:
-
-```bash
-rustup update stable
-rustup components add \
-    rust-analyzer \
-    rust-src \
-    rustfmt \
-    clippy
-```
-
-For C# / .NET, install the [.NET SDK](https://dotnet.microsoft.com/download)
-(10 or newer), then the global tools:
-
-```bash
-dotnet tool install -g EasyDotnet                          # easy-dotnet server
-dotnet tool install -g roslyn-language-server --prerelease # C# LSP
-dotnet tool install -g csharpier                           # formatter (projects that use it)
-dotnet tool install -g dotnet-ef                           # EF Core migrations
 ```
 
 ## Clonse repository

@@ -65,6 +65,9 @@ alias show="ls -la --color=always"
 alias gg="serie"
 alias lg="lazygit"
 
+# Understending app
+alias qq="~/Desktop/personal/understanding/start.sh --open"
+
 export VOLTA_HOME="$HOME/.volta"
 export PATH="$VOLTA_HOME/bin:$PATH"
 
