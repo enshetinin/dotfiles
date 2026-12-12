@@ -55,6 +55,7 @@
     vcs                       # git status
     # command_execution_time  # previous command duration
     # virtualenv              # python virtual environment
+    newline
     prompt_char               # prompt symbol
   )
 
@@ -82,13 +83,15 @@
   # Red prompt symbol if the last command failed.
   typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_{VIINS,VICMD,VIVIS}_FOREGROUND=$red
   # Default prompt symbol.
-  typeset -g POWERLEVEL9K_PROMPT_CHAR_{OK,ERROR}_VIINS_CONTENT_EXPANSION='❯'
+  typeset -g POWERLEVEL9K_PROMPT_CHAR_{OK,ERROR}_VIINS_CONTENT_EXPANSION='λ'
   # Prompt symbol in command vi mode.
   typeset -g POWERLEVEL9K_PROMPT_CHAR_{OK,ERROR}_VICMD_CONTENT_EXPANSION='❮'
   # Prompt symbol in visual vi mode is the same as in command mode.
   typeset -g POWERLEVEL9K_PROMPT_CHAR_{OK,ERROR}_VIVIS_CONTENT_EXPANSION='❮'
   # Prompt symbol in overwrite vi mode is the same as in command mode.
   typeset -g POWERLEVEL9K_PROMPT_CHAR_OVERWRITE_STATE=false
+  # Secondary prompt while entering a multiline command.
+  PS2="%F{$muted}↳%f "
 
   # Muted Python Virtual Environment.
   typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND=$muted
@@ -100,11 +103,12 @@
   typeset -g POWERLEVEL9K_DIR_FOREGROUND=$subtle
   typeset -g POWERLEVEL9K_DIR_ANCHOR_FOREGROUND=$strong
   typeset -g POWERLEVEL9K_DIR_ANCHOR_BOLD=true
-  # Long paths: shorten parent folders to their unique prefix (~/D/p/dotfiles).
+  # In Git repos, start the path at the repo root. Shorten long paths as needed.
   typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_unique
   typeset -g POWERLEVEL9K_SHORTEN_DELIMITER=
   typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=1
-  typeset -g POWERLEVEL9K_SHORTEN_FOLDER_MARKER='(.git|package.json|Cargo.toml)'
+  typeset -g POWERLEVEL9K_SHORTEN_FOLDER_MARKER='.git'
+  typeset -g POWERLEVEL9K_DIR_TRUNCATE_BEFORE_MARKER=last
   typeset -g POWERLEVEL9K_DIR_SHORTENED_FOREGROUND=$muted
   typeset -g POWERLEVEL9K_DIR_MAX_LENGTH=40%
 
