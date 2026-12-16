@@ -1,19 +1,12 @@
 // Graphite — mirrors nvim/colors/graphite.lua (dark).
 // Grouping by whitespace (breaks), no separators or boxes.
-// The accent appears once: the square left behind by the diagonal cut.
+// The logo uses the terminal's Graphite accent, like the Zsh prompt.
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     "logo": {
         "type": "data",
-        // Rectilinear block, 45° cut drawn with full/half blocks (one column
-        // per half row ≈ 45° in a 1:2 cell). Only U+2580–259F, which terminals
-        // draw natively, so the edge stays crisp regardless of font.
-        // The accent square (██ = 2 cols × 1 row ≈ square) closes the right edge.
-        "source": "$1████████████████\n$1████████████████\n$1████████████████\n$1███████████████▀\n$1█████████████▀\n$1███████████▀\n$1█████████▀\n$1███████▀      $2██",
-        "color": {
-            "1": "38;2;76;82;92",   // faint   #4C525C
-            "2": "38;2;141;174;245" // accent  #8DAEF5
-        },
+        "source": "$1    • •\n$1        •\n$1        •\n$1      •   •\n$1    •       •\n$1  •           •\n$1•               • •",
+        "color": { "1": "blue" },
         "padding": { "top": 1, "left": 3, "right": 6 }
     },
     "display": {

@@ -23,9 +23,10 @@ vim.pack.add({
     "https://github.com/stevearc/oil.nvim",
     "https://github.com/ibhagwan/fzf-lua",
     "https://github.com/ellisonleao/gruvbox.nvim",
+    "https://github.com/Mofiqul/vscode.nvim"
 }, { confirm = false })
 
-vim.cmd.colorscheme("gruvbox")
+vim.cmd.colorscheme("vscode")
 
 local oil = require("oil")
 oil.setup({
