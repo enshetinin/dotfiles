@@ -1,0 +1,2 @@
+WRN 2026-12-16T21:31:21.776 ?.68942    server_start:197: Failed to start server: operation not permitted: /var/folders/m4/yf6sbqsn1sdf_3pyv52x19380000gn/T/nvim.yev/bdk8FI/nvim.68942.0
+WRN 2026-12-16T21:31:21.806 ?.68942    server_start:197: Failed to start server: operation not permitted: /var/folders/m4/yf6sbqsn1sdf_3pyv52x19380000gn/T/nvim.yev/bdk8FI/fzf-lua.1797453081.68942.1

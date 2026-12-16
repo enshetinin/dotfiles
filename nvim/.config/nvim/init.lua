@@ -23,9 +23,11 @@ vim.pack.add({
     "https://github.com/stevearc/oil.nvim",
     "https://github.com/ibhagwan/fzf-lua",
     "https://github.com/ellisonleao/gruvbox.nvim",
-    "https://github.com/Mofiqul/vscode.nvim"
+    "https://github.com/Mofiqul/vscode.nvim",
+    "https://github.com/xiyaowong/transparent.nvim"
 }, { confirm = false })
 
+require("vscode").setup({ transparent = true })
 vim.cmd.colorscheme("vscode")
 
 local oil = require("oil")
@@ -39,6 +41,9 @@ oil.setup({
 
 local fzf = require("fzf-lua")
 fzf.setup({ defaults = { file_icons = false, git_icons = false } })
+
+local transparent = require("transparent")
+transparent.setup({ extra_groups = { "NvimTreeNormal" } })
 
 local map = vim.keymap.set
 map("n", "-", oil.open_float, { desc = "Explorar la carpeta del archivo" })
